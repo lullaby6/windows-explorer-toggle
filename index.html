@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="arrow" data-motion> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Windows Explorer Toggle: turn File Explorer off to free RAM on Windows</title><meta name="description" content="A free 143 KB Windows app that ends explorer.exe with one click and starts it again with the next, so games and heavy programs get the memory."><meta name="author" content="lullaby6"><meta name="robots" content="index, follow"><link rel="canonical" href="https://lullaby6.github.io/windows-explorer-toggle/"><meta property="og:type" content="website"><meta property="og:title" content="Windows Explorer Toggle: turn File Explorer off to free RAM"><meta property="og:description" content="One click ends explorer.exe, the next starts it again. Free and open source."><meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.png" type="image/png"><meta name="theme-color" content="#dfdedb"><meta name="site-kind" content="software"><meta name="page-type" content="software"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/ui/cards.css"><link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="assets/backgrounds/backgrounds.css"><link rel="stylesheet" href="assets/layout/layout.css"><link rel="stylesheet" href="assets/icons/icon.css"><style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style><script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script><script src="assets/backgrounds/backgrounds.js"></script><!-- page CSS: only what sits inside a visual --><style>
+/* the logo: the client's own pixel mark */
+.nav__logo img { width: 26px; height: auto; image-rendering: pixelated; }
+.footer--dark .nav__logo img { width: 40px; }
+
+/* the hero collage: pieces sized in % of the collage, their text in container units */
+.ly-collage { container-type: inline-size; overflow-x: clip; }
+.ly-collage .ly-piece { background: #fff; color: #1c1c1c; }
+
+/* the app's real window (MainWindow.xaml: 350 x 145, two buttons), drawn as live HTML */
+.pc-app { display: grid; grid-template-rows: auto 1fr; background: #f3f3f3; font: 400 max(13px, 2.1cqw)/1.2 "Segoe UI", var(--font-text); }
+.pc-app__bar { display: flex; align-items: center; gap: 1.6cqw; padding: 1.4cqw 0 1.4cqw 2.2cqw; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.pc-app__bar img { width: 2.6cqw; min-width: 13px; image-rendering: pixelated; }
+.pc-app__bar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-app__ctl { display: flex; } .pc-app__ctl i { width: 6.4cqw; height: 3.6cqw; min-height: 20px; line-height: 1; display: grid; place-items: center; font-style: normal; color: #333; }
+.pc-app__body { display: grid; align-content: center; grid-template-columns: max-content; justify-content: center; justify-items: stretch; gap: max(3px, .45cqw); padding: 4.4cqw 3.4cqw; }
+.pc-app__btn { padding: 1.3cqw 4cqw; text-align: center; background: #fdfdfd; border: 1px solid #d0d0d0; border-bottom-color: #b5b5b5; border-radius: .7cqw; white-space: nowrap; }
+.pc-app__btn.is-hot { border-color: var(--p-accent); box-shadow: inset 0 0 0 1px var(--p-accent); }
+/* a cmd window */
+.pc-cmd { background: #0c0c0c; color: #cccccc; font: 400 max(13px, 1.9cqw)/1.5 var(--font-mono); }
+.pc-cmd__bar { display: flex; align-items: center; gap: 1.4cqw; padding: 1.2cqw 2cqw; background: #1f1f1f; color: #e6e6e6; font-family: "Segoe UI", var(--font-text); }
+.pc-cmd__bar b { font-weight: 400; }
+.pc-cmd pre { margin: 0; padding: 2cqw 2.4cqw; white-space: pre-wrap; font: inherit; }
+.pc-cmd .ok { color: #8fd18f; }
+/* a process row */
+.pc-proc { padding: 2.4cqw 2.8cqw; display: grid; gap: 1.4cqw; font: 400 max(13px, 1.9cqw)/1.3 var(--font-text); }
+.pc-proc .lbl { color: #6b6a63; }
+.pc-proc .row { display: flex; align-items: center; gap: 1.6cqw; padding-top: 1.4cqw; border-top: 1px solid #ececea; }
+.pc-proc .row img { width: 3cqw; min-width: 14px; }
+.pc-proc .row b { font-weight: 500; flex: 1; }
+.pc-proc .st { padding: .3cqw 1.2cqw; border-radius: 99px; background: #eef0ee; font-size: max(13px, 1.7cqw); }
+.pc-proc .st.is-off { background: #fde7e2; color: #a23b22; }
+.pc-proc .st.is-on { background: #e3f1e5; color: #22693a; }
+/* a desktop with the shell off: wallpaper, no icons, no taskbar */
+.pc-desk { background: linear-gradient(160deg, #3a6ea5 0%, #1d3a63 60%, #12243f 100%); }
+.pc-desk::after { content: ""; position: absolute; inset: auto 0 0 0; height: 9%; background: rgb(255 255 255 / .12); border-top: 1px solid rgb(255 255 255 / .18); }
+.pc-desk.is-off::after { display: none; }
+.pc-desk i { position: absolute; left: 4%; width: 7%; aspect-ratio: 1; border-radius: 1cqw; background: rgb(255 255 255 / .22); }
+.pc-desk.is-off i { display: none; }
+@media (max-width: 639px) { .pc-cmd pre .opt { display: none; } }
+
+/* one screen: the nav, the hero with everything, one line of footer; on a desktop it all fits 100svh */
+.one-page { min-height: 100svh; display: flex; flex-direction: column; }
+.one-page main { flex: 1; display: flex; min-height: 0; }
+main > section.one { height: auto; min-height: 0; }
+.one { flex: 1; display: flex; align-items: center; padding: calc(var(--nav) + var(--s-4)) 0 var(--s-4); }
+main > .one > .wrap.one__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; }
+.one__copy { grid-column: 1 / span 6; }
+.one__art { grid-column: 8 / span 5; height: min(600px, calc(100svh - var(--nav) - 120px)); }
+.one h1 { font: var(--display-weight) clamp(40px, 2vw + 22px, 56px)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); margin: 0; text-wrap: balance; }
+.one__lead { font-size: var(--t-lead); line-height: 1.5; margin: var(--s-4) 0 0; max-width: 34ch; }
+.one .btn-row { margin-top: var(--s-6); align-items: center; }
+.one__rows { margin-top: var(--s-6); }
+.one__rows li { padding-block: var(--s-2); }
+.one__note { margin: var(--s-4) 0 0; font-size: var(--t-small); color: var(--muted); max-width: 46ch; }
+.one__navlinks { margin-left: auto; display: flex; align-items: center; gap: var(--s-6); }
+.one__navlinks a { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.one__navlinks a:hover { color: var(--action); }
+.navicon { display: inline-flex; align-items: center; gap: 8px; }
+.navicon svg { width: 18px; height: 18px; flex: none; }
+.navicon__gh { fill: currentColor; }
+.navicon__heart { fill: none; stroke: #e5484d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.one__foot { border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+.one__footrow { display: flex; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-4); flex-wrap: wrap; }
+.one__foot a { color: inherit; } .one__foot a:hover { color: var(--action); }
+.nav__toggle { display: none !important; }
+/* the language picker, beside the logo */
+.lang { position: relative; }
+.lang__btn { display: inline-flex; align-items: center; gap: var(--s-2); height: 36px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: var(--ink); font: 500 14px/1 var(--font-text); cursor: pointer; }
+.lang__btn:hover { border-color: var(--ink); }
+.lang__ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang__chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.lang__btn[aria-expanded="true"] .lang__chev { transform: rotate(180deg); }
+.lang__menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 100%; margin: 0; padding: 4px; list-style: none; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-md); z-index: 20; }
+.lang__menu button { display: block; width: 100%; text-align: left; padding: 8px 12px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); font: 400 14px/1.2 var(--font-text); cursor: pointer; white-space: nowrap; }
+.lang__menu button:hover, .lang__menu button[aria-selected="true"] { background: var(--surface); }
+.lang__menu button[aria-selected="true"] { font-weight: 500; }
+@media (max-width: 639px) {
+  .lang__btn { width: 40px; padding: 0; justify-content: center; }
+  .lang__btn [data-lang-name], .lang__chev { display: none; }
+  .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 1023px) {
+  .one { align-items: start; }
+  .one__copy, .one__art { grid-column: 1 / -1; }
+  .one__art { height: 440px; margin-top: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .one { padding-top: calc(var(--nav) + var(--s-6)); }
+  .one__art { height: 320px; margin-top: var(--s-6); }
+  .one__navlinks { gap: var(--s-5); }
+  .one .btn-row { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .one .btn-row .btn--primary { width: 100%; }
+  .one .btn-row .btn--secondary { width: auto; padding-inline: 0; }
+  .ly-collage .ly-piece.pc-app, .ly-collage .ly-piece.pc-cmd { width: 80% !important; }
+  .ly-collage .ly-piece.pc-proc, .ly-collage .ly-piece.pc-cmd--side { display: none; }
+  .ly-collage .pc-app__ctl i { width: 26px; }
+  .ly-collage .pc-app__btn { padding-inline: 16px; }
+}
+.ly-collage .ly-piece.pc-desk { background: linear-gradient(160deg, #3a6ea5 0%, #1d3a63 60%, #12243f 100%); }
+.ly-collage .ly-piece.pc-cmd { background: #0c0c0c; color: #cccccc; }
+.ly-collage .ly-piece.pc-app { background: #f3f3f3; }
+</style></head> <body class="one-page"> <!-- type: software. One screen on a desktop, on the owner's request: the hero holds everything (what it is, the
+     download, the three buttons, two notes), the collage of the real app beside it, one legal line under it.
+     palette stone-blueprint, Instrument Sans, buttons arrow, the client's pixel logo, ground sky --> <header class="nav"> <div class="wrap nav__bar"> <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a> <a class="nav__logo" href="#top"><img src="logo.svg" alt="" width="26" height="22"><span class="nav__name">Windows Explorer Toggle</span></a> <div class="one__navlinks"> <div class="lang" data-lang> <button class="lang__btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-lang-btn data-i18n-aria="language" aria-label="Language"> <svg class="lang__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg> <span data-lang-name>English</span> <svg class="lang__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg> </button> <ul class="lang__menu" role="listbox" data-lang-menu hidden> <li><button type="button" role="option" data-lang-set="en" aria-selected="true">English</button></li> <li><button type="button" role="option" data-lang-set="es" aria-selected="false">Español</button></li> </ul> </div> <a class="navicon" href="https://github.com/lullaby6/windows-explorer-toggle"><svg class="navicon__gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg><span data-i18n="github">GitHub</span></a> <a class="navicon" href="https://ko-fi.com/lullaby45743"><svg class="navicon__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span data-i18n="donate">Donate</span></a> </div> </div> </header> <main id="top"> <section class="one" data-enter aria-labelledby="hero-h"> <div class="wrap one__grid"> <div class="one__copy"> <h1 id="hero-h" data-i18n="h1">File Explorer switch for Windows</h1> <p class="one__lead" data-i18n="lead">One click ends explorer.exe and frees the memory it holds. The next click brings the taskbar and desktop back. Free, 143 KB, no installer.</p> <div class="btn-row"> <a class="btn btn--primary" href="https://github.com/lullaby6/windows-explorer-toggle/releases/download/v1.0.0/Windows.Explorer.Toggle.exe"><span data-i18n="download">Download for Windows</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a> <a class="btn btn--secondary" href="https://github.com/lullaby6/windows-explorer-toggle" data-i18n="code_link">See the code</a> </div> <ul class="rows one__rows"> <li><span class="rows__name" data-i18n="disable_name">Disable Windows Explorer</span><p data-i18n="disable_text">Closes the taskbar, desktop and folders. Games and apps keep running.</p></li> <li><span class="rows__name" data-i18n="enable_name">Enable Windows Explorer</span><p data-i18n="enable_text">Brings everything back where it was.</p></li> <li><span class="rows__name" data-i18n="folder_name">Open Folder</span><p data-i18n="folder_text">Opens the folder the .exe sits in.</p></li> </ul> <p class="one__note" data-i18n="note">VirusTotal may flag it: a false positive for a small app that ends a system process. The source is public in C# and Python.</p> </div> <div class="ly-collage one__art" role="img" data-i18n-aria="art" aria-label="The Windows Explorer Toggle window, the command it runs and the desktop with the taskbar gone"> <div class="ly-collage__set is-on"> <div class="ly-piece pc-desk" style="left: 30%; top: 30%; width: 66%; height: 66%"><i style="top:6%"></i><i style="top:20%"></i><i style="top:34%"></i></div> <div class="ly-piece pc-app" style="left: 4%; top: 8%; width: 52%"> <div class="pc-app__bar"><img src="logo.svg" alt=""><span>Windows Explorer Toggle</span><span class="pc-app__ctl" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></span></div> <div class="pc-app__body"><span class="pc-app__btn is-hot">Disable Windows Explorer</span><span class="pc-app__btn">Open Folder</span></div> </div> <div class="ly-piece pc-proc" style="left: 56%; top: 6%; width: 40%"> <span class="lbl">Processes</span> <div class="row"><img src="assets/icons/windows.svg" alt="" data-icon="windows"><b>explorer.exe</b><span class="st is-on">Running</span></div> </div> </div> <div class="ly-collage__set" aria-hidden="true"> <div class="ly-piece pc-desk is-off" style="left: 30%; top: 30%; width: 66%; height: 66%"></div> <div class="ly-piece pc-cmd" style="left: 4%; top: 8%; width: 60%"> <div class="pc-cmd__bar"><b>cmd.exe</b></div> <pre>C:\&gt; taskkill /F /IM explorer.exe
+<span class="ok">SUCCESS:</span> The process "explorer.exe"<span class="opt"> has been terminated.</span></pre> </div> <div class="ly-piece pc-proc" style="left: 4%; top: 52%; width: 34%"> <span class="lbl">Processes</span> <div class="row"><img src="assets/icons/windows.svg" alt=""><b>explorer.exe</b><span class="st is-off">Ended</span></div> </div> </div> <div class="ly-collage__set" aria-hidden="true"> <div class="ly-piece pc-desk" style="left: 30%; top: 30%; width: 66%; height: 66%"><i style="top:6%"></i><i style="top:20%"></i><i style="top:34%"></i></div> <div class="ly-piece pc-app" style="left: 4%; top: 8%; width: 52%"> <div class="pc-app__bar"><img src="logo.svg" alt=""><span>Windows Explorer Toggle</span><span class="pc-app__ctl" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></span></div> <div class="pc-app__body"><span class="pc-app__btn is-hot">Enable Windows Explorer</span><span class="pc-app__btn">Open Folder</span></div> </div> <div class="ly-piece pc-cmd pc-cmd--side" style="left: 60%; top: 6%; width: 36%"> <div class="pc-cmd__bar"><b>Started</b></div> <pre>C:\Windows\explorer.exe</pre> </div> </div> </div> </div> </section> </main> <footer class="one__foot"> <div class="wrap one__footrow"> <span data-i18n="footer">© 2026 lullaby6 · Version 1.0.0 · Windows 10 and 11</span> <span><a href="https://github.com/lullaby6/windows-explorer-toggle/issues" data-i18n="bug">Report a bug</a></span> </div> </footer> <script type="module">const u={code:"en",name:"English",title:"Windows Explorer Toggle: turn File Explorer off to free RAM on Windows",description:"A free 143 KB Windows app that ends explorer.exe with one click and starts it again with the next, so games and heavy programs get the memory.",skip:"Skip to content",language:"Language",github:"GitHub",donate:"Donate",h1:"File Explorer switch for Windows",lead:"One click ends explorer.exe and frees the memory it holds. The next click brings the taskbar and desktop back. Free, 143 KB, no installer.",download:"Download for Windows",code_link:"See the code",disable_name:"Disable Windows Explorer",disable_text:"Closes the taskbar, desktop and folders. Games and apps keep running.",enable_name:"Enable Windows Explorer",enable_text:"Brings everything back where it was.",folder_name:"Open Folder",folder_text:"Opens the folder the .exe sits in.",note:"VirusTotal may flag it: a false positive for a small app that ends a system process. The source is public in C# and Python.",art:"The Windows Explorer Toggle window, the command it runs and the desktop with the taskbar gone",footer:"© 2026 lullaby6 · Version 1.0.0 · Windows 10 and 11",bug:"Report a bug"},g={code:"es",name:"Español",title:"Windows Explorer Toggle: apaga el Explorador de archivos para liberar RAM en Windows",description:"Una app gratis de 143 KB para Windows que cierra explorer.exe con un clic y lo vuelve a abrir con el siguiente, para que tus juegos y programas pesados tengan esa memoria.",skip:"Ir al contenido",language:"Idioma",github:"GitHub",donate:"Donar",h1:"Interruptor del Explorador de Windows",lead:"Un clic cierra explorer.exe y libera la memoria que usa. El siguiente clic trae de vuelta la barra de tareas y el escritorio. Gratis, 143 KB, sin instalador.",download:"Descargar para Windows",code_link:"Ver el código",disable_name:"Disable Windows Explorer",disable_text:"Cierra la barra de tareas, el escritorio y las carpetas. Tus juegos y apps siguen abiertos.",enable_name:"Enable Windows Explorer",enable_text:"Vuelve todo a como estaba.",folder_name:"Open Folder",folder_text:"Abre la carpeta donde está el .exe.",note:"VirusTotal puede marcarlo: es un falso positivo por ser una app chica que cierra un proceso del sistema. El código es público en C# y Python.",art:"La ventana de Windows Explorer Toggle, el comando que ejecuta y el escritorio sin la barra de tareas",footer:"© 2026 lullaby6 · Versión 1.0.0 · Windows 10 y 11",bug:"Reportar un error"},i={en:u,es:g},d="lang",p=()=>{const e=localStorage.getItem(d);return e&&i[e]?e:(navigator.languages&&navigator.languages[0]||navigator.language||"en").toLowerCase().startsWith("es")?"es":"en"},c=e=>{const a=i[e];document.documentElement.lang=a.code,document.title=a.title,document.querySelector('meta[name="description"]')?.setAttribute("content",a.description),document.querySelectorAll("[data-i18n]").forEach(t=>{const n=a[t.dataset.i18n];n!=null&&(t.textContent=n)}),document.querySelectorAll("[data-i18n-aria]").forEach(t=>{const n=a[t.dataset.i18nAria];n!=null&&t.setAttribute("aria-label",n)}),document.querySelector("[data-lang-name]").textContent=a.name,document.querySelectorAll("[data-lang-set]").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.langSet===e)))},l=document.querySelector("[data-lang]"),o=l.querySelector("[data-lang-btn]"),r=l.querySelector("[data-lang-menu]"),s=e=>{r.hidden=!e,o.setAttribute("aria-expanded",String(e))};o.addEventListener("click",()=>s(r.hidden));r.addEventListener("click",e=>{const a=e.target.closest("[data-lang-set]");a&&(localStorage.setItem(d,a.dataset.langSet),c(a.dataset.langSet),s(!1),o.focus())});document.addEventListener("click",e=>{l.contains(e.target)||s(!1)});document.addEventListener("keydown",e=>{e.key==="Escape"&&!r.hidden&&(s(!1),o.focus())});c(p());</script> <script type="module" src="assets/system.js"></script> <script type="module" src="assets/motion/motion.js"></script> <script type="module" src="assets/layout/layout.js"></script> </body> </html>
