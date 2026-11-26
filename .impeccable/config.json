@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-11-26T08:44:03.654Z",
+        "reason": "Claude: typeface dealt by the design-taste-frontend skill's start.mjs pairing for this software page"
+      }
+    ]
+  }
+}

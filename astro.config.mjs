@@ -9,7 +9,7 @@ export default defineConfig({
     base: process.env.PUBLIC_BASE ?? '/',
 
     server: {
-        port: 3000,
+        port: 3003,
     },
 
     vite: {
